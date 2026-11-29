@@ -18,10 +18,10 @@
 
 ## 依赖环境
 
-在 Windows 的 Python 3.14.7 环境中验证通过。使用该版本的 Python，在项目环境中安装以下依赖。
+在 Windows 的 Python 3.14.7 环境中验证通过。使用该版本的 Python，在项目环境中安装 [requirements.txt](requirements.txt) 中的依赖。
 
 ```bash
-python -m pip install pandas==3.1.0 scikit-learn==1.9.1 matplotlib==3.11.2
+python -m pip install -r requirements.txt
 ```
 
 ## 运行预测
