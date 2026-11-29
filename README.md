@@ -10,9 +10,9 @@
 python -m pip install pandas==3.1.0 scikit-learn==1.9.1 matplotlib==3.11.2
 ```
 
-## 准备数据并运行
+## 运行预测
 
-从 [Kaggle Titanic 数据页](https://www.kaggle.com/competitions/titanic/data) 下载 `train.csv`。在仓库根目录创建 `data` 文件夹，将文件放到 `data/train.csv`。脚本读取 `Pclass`、`Sex`、`Age` 和 `Survived` 四列，其中 `Survived` 为预测目标，0 表示遇难，1 表示生还。
+仓库已包含[训练数据](data/train.csv)。脚本读取 `Pclass`、`Sex`、`Age` 和 `Survived` 四列，其中 `Survived` 为预测目标，0 表示遇难，1 表示生还。字段说明见 [Kaggle Titanic 数据页](https://www.kaggle.com/competitions/titanic/data)。
 
 在仓库根目录运行以下命令。
 
