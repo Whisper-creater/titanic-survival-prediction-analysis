@@ -19,10 +19,14 @@ python -m pip install pandas==3.1.0 scikit-learn==1.9.1 matplotlib==3.11.2
 ### CART 分类决策树
 
 ```bash
-python "CART分类案例_泰坦尼克号生存预测.py"
+python "CART树.py"
 ```
 
 脚本使用 80% 的数据训练，在剩余 20% 上输出预测结果、准确率和分类报告，并将决策树图保存为 `data/titanic_tree.png`。
+
+下图是第一次运行 CART 分类决策树时生成的原图。橙色和蓝色分别表示节点中占多数的类别为遇难和生还。
+
+[![第一次运行生成的 CART 分类决策树](docs/titanic_tree.png)](docs/titanic_tree.png)
 
 ### 基础线性回归
 
