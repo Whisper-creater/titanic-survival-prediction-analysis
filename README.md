@@ -11,10 +11,12 @@
 | Ridge（L2） | 训练集内用 5 折分层交叉验证搜索 7 组 `alpha` | 选中 `0.001`，测试准确率 75.98%，生还 F1 0.686 | [PR #1](https://github.com/Whisper-creater/titanic-survival-prediction-analysis/pull/1) |
 | Lasso（L1） | 沿用 Ridge 的数据划分和评价方式，搜索 7 组 `alpha` | 选中 `0.0001`，测试准确率 75.98%，生还 F1 0.686 | [PR #2](https://github.com/Whisper-creater/titanic-survival-prediction-analysis/pull/2) |
 | 特征实验 | 用普通最小二乘比较家庭人数、独行、票价、称谓及组合 | 称谓加家庭人数在六组中最高，测试准确率 81.01%，生还 F1 0.74 | [PR #3](https://github.com/Whisper-creater/titanic-survival-prediction-analysis/pull/3) |
+| 稳定性与优化对照 | 原训练集 712 人做 8 种子 × 5 折交叉验证，比较组合稳定性及 11 项优化方案 | 五特征组合平均准确率 83.53%（38/40 折胜基线）；加称谓 × 家庭人数最高，达 83.85% / F1 0.7782 | [PR #4](https://github.com/Whisper-creater/titanic-survival-prediction-analysis/pull/4) |
+| KNN 网格搜索 | 训练集内 5 折交叉验证搜索奇数 `k`、距离度量与缩放方式，对比三特征和五特征 | 三特征测试准确率升至 80.45%，五特征（`k=3`、曼哈顿、`MinMaxScaler`）升至 82.12%，生还 F1 0.765 | [PR #5](https://github.com/Whisper-creater/titanic-survival-prediction-analysis/pull/5) |
 
-两种正则化选出的模型在 179 条测试样本上的分类结果都与基线逐条一致。称谓加家庭人数比基线多判对 9 人。同一份测试集用于多轮探索，组合的泛化表现还有待独立评估。
+两种正则化选出的模型在 179 条测试样本上的分类结果都与基线逐条一致。加入称谓和家庭人数后，不论普通最小二乘还是 KNN，交叉验证和测试集表现都有明显提升。同一份留出测试集已用于多轮探索（PR #4 全程未触碰该留出集），最终泛化表现仍建议在独立样本上复核。
 
-基础示例、正则化对照和特征实验均已汇总到 `main`。上表的三个已合并 PR 保留了各轮实验的提交和差异。
+基础示例、正则化对照、特征稳定性与优化实验及 KNN 网格搜索均已汇总到 `main`。上表的五个已合并 PR 保留了各轮实验的提交和差异。
 
 ## 依赖环境
 
