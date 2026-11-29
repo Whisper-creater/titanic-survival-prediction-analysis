@@ -2,6 +2,20 @@
 
 根据乘客的船舱等级、性别和年龄预测其是否生还。仓库包含 CART 分类决策树、基础线性回归和随机森林三个示例。
 
+## 模型探索记录
+
+研究问题是：用舱位、性别和年龄预测生还时，正则化和新增特征分别能改善多少？以普通最小二乘和 0.5 分类阈值为基线，先固定特征比较 L2 和 L1，再固定模型比较特征。
+
+| 实验 | 方法 | 结果 | 实验记录 |
+|---|---|---|---|
+| Ridge（L2） | 训练集内用 5 折分层交叉验证搜索 7 组 `alpha` | 选中 `0.001`，测试准确率 75.98%，生还 F1 0.686 | [PR #1](https://github.com/Whisper-creater/titanic-survival-prediction-analysis/pull/1) |
+| Lasso（L1） | 沿用 Ridge 的数据划分和评价方式，搜索 7 组 `alpha` | 选中 `0.0001`，测试准确率 75.98%，生还 F1 0.686 | [PR #2](https://github.com/Whisper-creater/titanic-survival-prediction-analysis/pull/2) |
+| 特征实验 | 用普通最小二乘比较家庭人数、独行、票价、称谓及组合 | 称谓加家庭人数在六组中最高，测试准确率 81.01%，生还 F1 0.74 | [PR #3](https://github.com/Whisper-creater/titanic-survival-prediction-analysis/pull/3) |
+
+两种正则化选出的模型在 179 条测试样本上的分类结果都与基线逐条一致。称谓加家庭人数比基线多判对 9 人。同一份测试集用于多轮探索，组合的泛化表现还有待独立评估。
+
+GitHub 的 `main` 保存基础示例。`experiment/ridge-grid-search` 和 `experiment/lasso-grid-search` 分别记录 L2 和 L1，Lasso 的草稿 PR 以 Ridge 分支为目标。`experiment/feature-engineering` 从 `main` 单独展开，后续特征对照继续记录在 PR #3。
+
 ## 依赖环境
 
 在 Windows 的 Python 3.14.7 环境中验证通过。使用该版本的 Python，在项目环境中安装以下依赖。
